@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../networking/dio_client.dart';
 
@@ -9,12 +9,11 @@ class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  State<SplashScreen> createState() =>
+      _SplashScreenState();
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  String _estado = 'Conectando con la API...';
-
   bool _cargando = true;
   bool _conexionOk = false;
 
@@ -24,28 +23,31 @@ class _SplashScreenState extends State<SplashScreen> {
     _iniciar();
   }
 
-  // Comprobar la conexión con Spring Boot
   Future<void> _iniciar() async {
-    final ok = await context.read<DioClient>().probarConexion();
+    bool ok = false;
+
+    try {
+      ok = await context
+          .read<DioClient>()
+          .probarConexion();
+    } catch (_) {
+      ok = false;
+    }
 
     if (!mounted) return;
 
     setState(() {
       _conexionOk = ok;
       _cargando = false;
-
-      _estado = ok
-          ? 'Conexión OK'
-          : 'Sin conexión con la API';
     });
 
     await Future.delayed(
       const Duration(milliseconds: 1200),
     );
 
-    if (mounted) {
-      context.go('/home');
-    }
+    if (!mounted) return;
+
+    context.go('/home');
   }
 
   @override
@@ -57,26 +59,21 @@ class _SplashScreenState extends State<SplashScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
-
           child: Column(
             children: [
-
-              // Contenido principal
               Expanded(
                 child: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-
-                      // Icono de la biblioteca
                       Container(
                         width: 120,
                         height: 120,
                         decoration: BoxDecoration(
                           color: colores.secondary
-                              .withOpacity(0.25),
+                              .withOpacity(0.30),
                           borderRadius:
-                              BorderRadius.circular(32),
+                              BorderRadius.circular(30),
                         ),
                         child: Icon(
                           Icons.local_library_rounded,
@@ -87,94 +84,58 @@ class _SplashScreenState extends State<SplashScreen> {
 
                       const SizedBox(height: 24),
 
-                      // Nombre de la aplicación
                       Text(
                         'Biblioteca ITT',
-                        textAlign: TextAlign.center,
-                        style: tema.textTheme.headlineLarge
-                            ?.copyWith(
-                          color: colores.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: tema.textTheme.headlineMedium,
                       ),
 
                       const SizedBox(height: 8),
 
-                      // Eslogan
                       Text(
                         'Tu espacio de conocimiento',
-                        textAlign: TextAlign.center,
-                        style: tema.textTheme.bodyLarge
-                            ?.copyWith(
-                          color: colores.onSurfaceVariant,
-                        ),
+                        style: tema.textTheme.bodyMedium,
                       ),
 
                       const SizedBox(height: 40),
 
-                      // Indicador de conexión
                       if (_cargando)
-                        SizedBox(
-                          width: 32,
-                          height: 32,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 3,
-                            color: colores.primary,
-                          ),
-                        )
+                        const CircularProgressIndicator()
                       else
                         Icon(
                           _conexionOk
                               ? Icons.check_circle_outline
-                              : Icons.wifi_off_rounded,
-                          size: 36,
+                              : Icons.wifi_off,
+                          size: 35,
                           color: _conexionOk
                               ? Colors.green
                               : colores.error,
                         ),
 
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 12),
 
-                      // Estado de la conexión
                       Text(
-                        _estado,
-                        textAlign: TextAlign.center,
-                        style: tema.textTheme.bodyMedium
-                            ?.copyWith(
-                          color: _cargando
-                              ? colores.onSurfaceVariant
-                              : _conexionOk
-                                  ? Colors.green
-                                  : colores.error,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        _cargando
+                            ? 'Conectando con el servidor...'
+                            : _conexionOk
+                                ? 'Conexión OK'
+                                : 'Sin conexión con el servidor',
                       ),
                     ],
                   ),
                 ),
               ),
 
-              // Información institucional
-              Text(
+              const Text(
                 'Instituto Tecnológico de Tlaxiaco',
                 textAlign: TextAlign.center,
-                style: tema.textTheme.bodyMedium
-                    ?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
               ),
 
               const SizedBox(height: 6),
 
               Text(
                 'Biblioteca digital · V 1.0',
-                style: tema.textTheme.bodySmall
-                    ?.copyWith(
-                  color: colores.onSurfaceVariant,
-                ),
+                style: tema.textTheme.bodySmall,
               ),
-
-              const SizedBox(height: 12),
             ],
           ),
         ),
