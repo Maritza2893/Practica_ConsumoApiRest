@@ -9,7 +9,7 @@ class ApiConfig {
   /// Si usan celular fisico, escriban aqui la IP de su PC, ej. '192.168.1.75'.
   static const String? ipCelularFisico = null;
 
-  static const int puerto = 8080;
+  static const int puerto = 8081;
 
   static String get baseUrl {
     if (ipCelularFisico != null) return 'http://$ipCelularFisico:$puerto';
