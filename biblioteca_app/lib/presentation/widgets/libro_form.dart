@@ -77,7 +77,6 @@ class _LibroFormState extends State<LibroForm> {
       disponible: _disponible,
     );
 
-    // Conservar el ID original cuando se edita
     final libro = widget.inicial != null
         ? widget.inicial!.copyWith(
             titulo: base.titulo,
@@ -90,13 +89,18 @@ class _LibroFormState extends State<LibroForm> {
     final messenger = ScaffoldMessenger.of(context);
     final colores = Theme.of(context).colorScheme;
 
-    final error = await widget.onGuardar(libro);
+    String? error;
+
+    try {
+      error = await widget.onGuardar(libro);
+    } catch (_) {
+      error = 'Ocurrió un error al guardar el libro';
+    }
 
     if (!mounted) return;
 
     setState(() => _guardando = false);
 
-    // OPERACIÓN EXITOSA
     if (error == null) {
       messenger.showSnackBar(
         SnackBar(
@@ -124,10 +128,7 @@ class _LibroFormState extends State<LibroForm> {
       );
 
       context.pop();
-    }
-
-    // ERROR EN LA OPERACIÓN
-    else {
+    } else {
       messenger.showSnackBar(
         SnackBar(
           backgroundColor: colores.error,
@@ -292,6 +293,41 @@ class _LibroFormState extends State<LibroForm> {
                     ),
                     value: _disponible,
                     onChanged: (v) => setState(() => _disponible = v),
+                  ),
+                ),
+
+                const SizedBox(height: 24),
+
+                // BOTÓN GUARDAR
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: _guardando ? null : _guardar,
+                    icon: _guardando
+                        ? SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: colores.onSurfaceVariant,
+                            ),
+                          )
+                        : const Icon(Icons.save_outlined),
+                    label: Text(
+                      _guardando ? 'Guardando...' : widget.textoBoton,
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 12),
+
+                // BOTÓN CANCELAR
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: _guardando ? null : () => context.pop(),
+                    icon: const Icon(Icons.close_rounded),
+                    label: const Text('Cancelar'),
                   ),
                 ),
               ],
