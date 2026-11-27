@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -108,9 +107,7 @@ class _LibroFormState extends State<LibroForm> {
                 Icons.check_circle_outline,
                 color: Colors.white,
               ),
-
               const SizedBox(width: 12),
-
               Expanded(
                 child: Text(
                   widget.inicial == null
@@ -140,9 +137,7 @@ class _LibroFormState extends State<LibroForm> {
                 Icons.error_outline,
                 color: colores.onError,
               ),
-
               const SizedBox(width: 12),
-
               Expanded(
                 child: Text(
                   error,
@@ -162,275 +157,93 @@ class _LibroFormState extends State<LibroForm> {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final colores = tema.colorScheme;
-    final oscuro = tema.brightness == Brightness.dark;
-
-    final colorEstado = _disponible
-        ? (oscuro
-            ? const Color(0xFFA5D6A7)
-            : const Color(0xFF28734E))
-        : colores.error;
 
     return Form(
       key: _formKey,
-
       child: ListView(
         padding: const EdgeInsets.fromLTRB(
-          16, 8, 16, 24,
+          16,
+          8,
+          16,
+          24,
         ),
-
         children: [
-
-          // TARJETA DEL FORMULARIO
           Container(
             padding: const EdgeInsets.all(24),
-
             decoration: BoxDecoration(
               color: colores.surface,
               borderRadius: BorderRadius.circular(24),
-
               border: Border.all(
                 color: colores.outlineVariant,
               ),
             ),
-
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
-
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
-                // ENCABEZADO DEL FORMULARIO
                 Row(
                   children: [
                     Icon(
-                      Icons.info_outline_rounded,
+                      Icons.info_outline,
                       color: colores.primary,
                     ),
-
                     const SizedBox(width: 10),
-
                     Expanded(
                       child: Text(
                         'Información del libro',
-                        style: tema.textTheme.titleLarge
-                            ?.copyWith(
-                          color: colores.primary,
-                        ),
+                        style: tema.textTheme.titleLarge,
                       ),
                     ),
                   ],
                 ),
-
                 const SizedBox(height: 8),
-
                 Text(
                   'Completa todos los campos solicitados.',
-                  style: tema.textTheme.bodySmall
-                      ?.copyWith(
-                    color: colores.onSurfaceVariant,
-                  ),
+                  style: tema.textTheme.bodySmall,
                 ),
-
                 const SizedBox(height: 24),
-
-                // CAMPO TÍTULO
-                Text(
-                  'Título del libro',
-                  style: tema.textTheme.titleMedium,
-                ),
-
-                const SizedBox(height: 8),
-
                 TextFormField(
                   controller: _titulo,
-                  enabled: !_guardando,
-                  textCapitalization:
-                      TextCapitalization.sentences,
-                  textInputAction: TextInputAction.next,
-
                   decoration: const InputDecoration(
-                    hintText: 'Escribe el título del libro',
-                    prefixIcon: Icon(
-                      Icons.menu_book_rounded,
-                    ),
+                    labelText: 'Título',
                   ),
-
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty)
-                          ? 'Escribe el título'
-                          : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? 'Escribe el título'
+                      : null,
                 ),
-
                 const SizedBox(height: 20),
-
-                // CAMPO AUTOR
-                Text(
-                  'Autor',
-                  style: tema.textTheme.titleMedium,
-                ),
-
-                const SizedBox(height: 8),
-
                 TextFormField(
                   controller: _autor,
-                  enabled: !_guardando,
-                  textCapitalization:
-                      TextCapitalization.words,
-                  textInputAction: TextInputAction.next,
-
                   decoration: const InputDecoration(
-                    hintText: 'Nombre del autor',
-                    prefixIcon: Icon(
-                      Icons.person_outline_rounded,
-                    ),
+                    labelText: 'Autor',
                   ),
-
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty)
-                          ? 'Escribe el autor'
-                          : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? 'Escribe el autor'
+                      : null,
                 ),
-
                 const SizedBox(height: 20),
-
-                // CAMPO AÑO
-                Text(
-                  'Año de publicación',
-                  style: tema.textTheme.titleMedium,
-                ),
-
-                const SizedBox(height: 8),
-
                 TextFormField(
                   controller: _anio,
-                  enabled: !_guardando,
-                  keyboardType: TextInputType.number,
-                  textInputAction: TextInputAction.done,
-
                   decoration: const InputDecoration(
-                    hintText: 'Ej. 2026',
-                    prefixIcon: Icon(
-                      Icons.calendar_today_outlined,
-                    ),
+                    labelText: 'Año de publicación',
                   ),
-
-                  validator: (v) =>
-                      int.tryParse(v?.trim() ?? '') == null
-                          ? 'Escribe un año válido'
-                          : null,
+                  keyboardType: TextInputType.number,
+                  validator: (v) => int.tryParse(v?.trim() ?? '') == null
+                      ? 'Escribe un año válido'
+                      : null,
                 ),
-
-                const SizedBox(height: 24),
-
-                Divider(
-                  color: colores.outlineVariant,
-                ),
-
-                const SizedBox(height: 16),
-
-                // DISPONIBILIDAD DEL LIBRO
-                Text(
-                  'Disponibilidad',
-                  style: tema.textTheme.titleMedium,
-                ),
-
-                const SizedBox(height: 12),
-
-                Container(
-                  decoration: BoxDecoration(
-                    color: colorEstado.withOpacity(0.10),
-                    borderRadius: BorderRadius.circular(14),
+                const SizedBox(height: 20),
+                SwitchListTile(
+                  title: const Text(
+                    'Disponible para préstamo',
                   ),
-
-                  child: SwitchListTile(
-                    contentPadding:
-                        const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-
-                    secondary: Icon(
-                      _disponible
-                          ? Icons.check_circle_outline
-                          : Icons.access_time_rounded,
-                      color: colorEstado,
-                      size: 28,
-                    ),
-
-                    title: Text(
-                      _disponible
-                          ? 'Disponible'
-                          : 'No disponible',
-                      style: TextStyle(
-                        color: colorEstado,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-
-                    subtitle: Text(
-                      _disponible
-                          ? 'Disponible para préstamo'
-                          : 'No disponible para préstamo',
-                    ),
-
-                    value: _disponible,
-
-                    onChanged: _guardando
-                        ? null
-                        : (v) => setState(
-                              () => _disponible = v,
-                            ),
-                  ),
+                  value: _disponible,
+                  onChanged: (v) => setState(() => _disponible = v),
                 ),
-
-                const SizedBox(height: 28),
-
-                // BOTÓN GUARDAR
-                SizedBox(
-                  width: double.infinity,
-
-                  child: FilledButton.icon(
-                    onPressed:
-                        _guardando ? null : _guardar,
-
-                    icon: _guardando
-                        ? SizedBox(
-                            width: 20,
-                            height: 20,
-                            child:
-                                CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: colores.onSurfaceVariant,
-                            ),
-                          )
-                        : const Icon(
-                            Icons.save_outlined,
-                          ),
-
-                    label: Text(
-                      _guardando
-                          ? 'Guardando...'
-                          : widget.textoBoton,
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 12),
-
-                // BOTÓN CANCELAR
-                SizedBox(
-                  width: double.infinity,
-
-                  child: OutlinedButton.icon(
-                    onPressed: _guardando
-                        ? null
-                        : () => context.pop(),
-
-                    icon: const Icon(
-                      Icons.close_rounded,
-                    ),
-
-                    label: const Text('Cancelar'),
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: _guardando ? null : _guardar,
+                  child: Text(
+                    _guardando ? 'Guardando...' : widget.textoBoton,
                   ),
                 ),
               ],
