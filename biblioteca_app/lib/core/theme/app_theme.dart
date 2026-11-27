@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class AppTheme {
@@ -14,28 +13,55 @@ class AppTheme {
   static ThemeData _crearTema(bool oscuro) {
     final colores = ColorScheme.fromSeed(
       seedColor: primario,
-      brightness: oscuro
-          ? Brightness.dark
-          : Brightness.light,
+      brightness: oscuro ? Brightness.dark : Brightness.light,
       primary: oscuro ? secundario : primario,
       onPrimary: oscuro ? primario : Colors.white,
       secondary: secundario,
       onSecondary: texto,
-      surface: oscuro
-          ? const Color(0xFF243438)
-          : Colors.white,
+      surface: oscuro ? const Color(0xFF243438) : Colors.white,
       onSurface: oscuro ? Colors.white : texto,
-      error: oscuro
-          ? const Color(0xFFEF9A9A)
-          : error,
+      error: oscuro ? const Color(0xFFEF9A9A) : error,
     );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colores,
-      scaffoldBackgroundColor: oscuro
-          ? const Color(0xFF152125)
-          : fondo,
+      appBarTheme: AppBarTheme(
+        backgroundColor: oscuro ? const Color(0xFF243438) : primario,
+        foregroundColor: Colors.white,
+        centerTitle: true,
+        elevation: 0,
+        titleTextStyle: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+          color: Colors.white,
+        ),
+      ),
+      textTheme: TextTheme(
+        headlineMedium: TextStyle(
+          fontSize: 26,
+          fontWeight: FontWeight.bold,
+          color: colores.onSurface,
+        ),
+        titleLarge: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          color: colores.onSurface,
+        ),
+        titleMedium: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: colores.onSurface,
+        ),
+        bodyMedium: TextStyle(
+          fontSize: 14,
+          color: colores.onSurface,
+        ),
+        bodySmall: TextStyle(
+          fontSize: 12,
+          color: colores.onSurfaceVariant,
+        ),
+      ),
     );
   }
 }
