@@ -115,246 +115,121 @@ class LibroTile extends StatelessWidget {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final tema = Theme.of(context);
-    final colores = tema.colorScheme;
 
-    final oscuro = tema.brightness == Brightness.dark;
+@override
+Widget build(BuildContext context) {
+  final tema = Theme.of(context);
+  final colores = tema.colorScheme;
 
-    // Color según la disponibilidad del libro
-    final colorEstado = libro.disponible
-        ? (oscuro
-            ? const Color(0xFFA5D6A7)
-            : const Color(0xFF28734E))
-        : colores.error;
+  final colorEstado = libro.disponible
+      ? (tema.brightness == Brightness.dark
+          ? const Color(0xFFA5D6A7)
+          : const Color(0xFF28734E))
+      : colores.error;
 
-    return Padding(
-      padding: const EdgeInsets.all(16),
-
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-
-        children: [
-
-          // INFORMACIÓN DEL LIBRO
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-
-            children: [
-
-              // Icono representativo del libro
-              Container(
-                width: 70,
-                height: 96,
-
-                decoration: BoxDecoration(
-                  color: colores.secondary.withOpacity(0.30),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-
-                child: Icon(
-                  Icons.menu_book_rounded,
-                  size: 36,
-                  color: colores.primary,
-                ),
+  return Padding(
+    padding: const EdgeInsets.all(16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 60,
+              height: 70,
+              decoration: BoxDecoration(
+                color: colores.secondary.withOpacity(0.30),
+                borderRadius: BorderRadius.circular(14),
               ),
-
-              const SizedBox(width: 16),
-
-              // Datos del libro
-              Expanded(
-                child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
-
-                  children: [
-
-                    // Título
-                    Text(
-                      libro.titulo,
-                      style: tema.textTheme.titleMedium
-                          ?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 17,
-                      ),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    // Autor
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.person_outline_rounded,
-                          size: 16,
-                          color: colores.onSurfaceVariant,
-                        ),
-
-                        const SizedBox(width: 6),
-
-                        Expanded(
-                          child: Text(
-                            libro.autor,
-                            style: TextStyle(
-                              color: colores.onSurfaceVariant,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 6),
-
-                    // Año de publicación
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.calendar_today_outlined,
-                          size: 15,
-                          color: colores.onSurfaceVariant,
-                        ),
-
-                        const SizedBox(width: 6),
-
-                        Text(
-                          '${libro.anio}',
-                          style: TextStyle(
-                            color: colores.onSurfaceVariant,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    // Etiqueta de disponibilidad
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
-                      ),
-
-                      decoration: BoxDecoration(
-                        color: colorEstado.withOpacity(0.12),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-
-                        children: [
-                          Icon(
-                            libro.disponible
-                                ? Icons.check_circle_outline
-                                : Icons.access_time_rounded,
-                            size: 14,
-                            color: colorEstado,
-                          ),
-
-                          const SizedBox(width: 5),
-
-                          Flexible(
-                            child: Text(
-                              libro.disponible
-                                  ? 'Disponible'
-                                  : 'No disponible',
-                              style: TextStyle(
-                                color: colorEstado,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+              child: Icon(
+                Icons.menu_book_rounded,
+                color: colores.primary,
+                size: 32,
               ),
-            ],
-          ),
-
-          const SizedBox(height: 12),
-
-          Divider(
-            color: colores.outlineVariant,
-            thickness: 1,
-          ),
-
-          const SizedBox(height: 8),
-
-          // BOTONES DE ACCIÓN
-          Align(
-            alignment: Alignment.centerRight,
-            child: Wrap(
-              spacing: 10,
-              runSpacing: 8,
-
-              children: [
-
-                // Botón EDITAR (PUT)
-                TextButton.icon(
-                  style: TextButton.styleFrom(
-                    foregroundColor: colores.primary,
-                    backgroundColor:
-                        colores.primary.withOpacity(0.08),
-
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 12,
-                    ),
-                  ),
-
-                  onPressed: () =>
-                      context.push('/editar/${libro.id}'),
-
-                  icon: const Icon(
-                    Icons.edit_outlined,
-                    size: 18,
-                  ),
-
-                  label: const Text('Editar'),
-                ),
-
-                // Botón ELIMINAR (DELETE)
-                TextButton.icon(
-                  style: TextButton.styleFrom(
-                    foregroundColor: colores.error,
-                    backgroundColor:
-                        colores.error.withOpacity(0.08),
-
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 12,
-                    ),
-                  ),
-
-                  onPressed: () =>
-                      _confirmarEliminar(context),
-
-                  icon: const Icon(
-                    Icons.delete_outline_rounded,
-                    size: 18,
-                  ),
-
-                  label: const Text('Eliminar'),
-                ),
-              ],
             ),
-          ),
-        ],
-      ),
-    );
-  }
+
+            const SizedBox(width: 16),
+
+            Expanded(
+              child: Column(
+                crossAxisAlignment:
+                    CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    libro.titulo,
+                    style: tema.textTheme.titleLarge,
+                  ),
+
+                  const SizedBox(height: 6),
+
+                  Text(
+                    libro.autor,
+                    style: tema.textTheme.bodyMedium,
+                  ),
+
+                  const SizedBox(height: 4),
+
+                  Text(
+                    'Publicado en ${libro.anio}',
+                    style: tema.textTheme.bodySmall,
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colorEstado.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      libro.disponible
+                          ? 'Disponible'
+                          : 'No disponible',
+                      style: TextStyle(
+                        color: colorEstado,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 12),
+
+        const Divider(),
+
+        Wrap(
+          spacing: 12,
+          children: [
+            TextButton.icon(
+              onPressed: () =>
+                  context.push('/editar/${libro.id}'),
+              icon: const Icon(Icons.edit_outlined),
+              label: const Text('Editar'),
+            ),
+
+            TextButton.icon(
+              style: TextButton.styleFrom(
+                foregroundColor: colores.error,
+              ),
+              onPressed: () =>
+                  _confirmarEliminar(context),
+              icon: const Icon(Icons.delete_outline),
+              label: const Text('Eliminar'),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+}
 }
