@@ -201,10 +201,18 @@ class _LibroFormState extends State<LibroForm> {
                   style: tema.textTheme.bodySmall,
                 ),
                 const SizedBox(height: 24),
+                Text(
+                  'Título del libro',
+                  style: tema.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
                 TextFormField(
                   controller: _titulo,
+                  textCapitalization: TextCapitalization.sentences,
+                  textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
-                    labelText: 'Título',
+                    hintText: 'Escribe el título del libro',
+                    prefixIcon: Icon(Icons.menu_book_rounded),
                   ),
                   validator: (v) => (v == null || v.trim().isEmpty)
                       ? 'Escribe el título'
