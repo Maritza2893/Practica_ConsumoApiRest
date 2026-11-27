@@ -12,109 +12,96 @@ class LibroTile extends StatelessWidget {
   final Libro libro;
 
   // CONFIRMAR ELIMINACIÓN DEL LIBRO
-  Future<void> _confirmarEliminar(
-    BuildContext context,
-  ) async {
-    final messenger = ScaffoldMessenger.of(context);
-    final controller = context.read<LibroController>();
-    final colores = Theme.of(context).colorScheme;
+  
+Future<void> _confirmarEliminar(
+  BuildContext context,
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final controller = context.read<LibroController>();
+  final colores = Theme.of(context).colorScheme;
 
-    final confirmar = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
+  final confirmar = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+      ),
+
+      icon: Icon(
+        Icons.delete_outline_rounded,
+        size: 48,
+        color: colores.error,
+      ),
+
+      title: const Text(
+        '¿Eliminar libro?',
+        textAlign: TextAlign.center,
+      ),
+
+      content: Text(
+        '¿Deseas eliminar "${libro.titulo}"?\n\n'
+        'Esta acción no se puede deshacer.',
+        textAlign: TextAlign.center,
+      ),
+
+      actions: [
+        OutlinedButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: const Text('Cancelar'),
         ),
 
-        // Icono de eliminación
-        icon: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: colores.errorContainer,
-            shape: BoxShape.circle,
+        FilledButton.icon(
+          style: FilledButton.styleFrom(
+            backgroundColor: colores.error,
+            foregroundColor: colores.onError,
           ),
-          child: Icon(
-            Icons.delete_outline_rounded,
-            size: 36,
-            color: colores.error,
+          onPressed: () => Navigator.pop(ctx, true),
+          icon: const Icon(Icons.delete_outline),
+          label: const Text('Eliminar'),
+        ),
+      ],
+    ),
+  );
+
+  if (confirmar != true || !context.mounted) return;
+
+  final error = await controller.eliminar(libro.id!);
+
+  if (!messenger.mounted) return;
+
+  messenger.showSnackBar(
+    SnackBar(
+      backgroundColor: error == null
+          ? const Color(0xFF28734E)
+          : colores.error,
+      content: Row(
+        children: [
+          Icon(
+            error == null
+                ? Icons.check_circle_outline
+                : Icons.error_outline,
+            color: error == null
+                ? Colors.white
+                : colores.onError,
           ),
-        ),
 
-        title: const Text(
-          '¿Eliminar libro?',
-          textAlign: TextAlign.center,
-        ),
+          const SizedBox(width: 12),
 
-        content: Text(
-          '¿Deseas eliminar "${libro.titulo}" '
-          'del catálogo?\n\n'
-          'Esta acción no se puede deshacer.',
-          textAlign: TextAlign.center,
-        ),
-
-        actionsAlignment: MainAxisAlignment.center,
-
-        actions: [
-          OutlinedButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancelar'),
-          ),
-
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: colores.error,
-              foregroundColor: colores.onError,
+          Expanded(
+            child: Text(
+              error ?? 'Libro eliminado correctamente',
+              style: TextStyle(
+                color: error == null
+                    ? Colors.white
+                    : colores.onError,
+              ),
             ),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Eliminar'),
           ),
         ],
       ),
-    );
-
-    if (confirmar != true) return;
-
-    // Llamar al controller para eliminar
-    final error = await controller.eliminar(libro.id!);
-
-    if (!messenger.mounted) return;
-
-    // Mostrar resultado de la operación
-    messenger.showSnackBar(
-      SnackBar(
-        backgroundColor: error == null
-            ? const Color(0xFF28734E)
-            : colores.error,
-
-        content: Row(
-          children: [
-            Icon(
-              error == null
-                  ? Icons.check_circle_outline
-                  : Icons.error_outline,
-              color: error == null
-                  ? Colors.white
-                  : colores.onError,
-            ),
-
-            const SizedBox(width: 12),
-
-            Expanded(
-              child: Text(
-                error ?? 'Libro eliminado',
-                style: TextStyle(
-                  color: error == null
-                      ? Colors.white
-                      : colores.onError,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
+    ),
+  );
+}
 
 @override
 Widget build(BuildContext context) {
