@@ -157,6 +157,11 @@ class _LibroFormState extends State<LibroForm> {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final colores = tema.colorScheme;
+    final colorEstado = _disponible
+        ? (tema.brightness == Brightness.dark
+            ? const Color(0xFFA5D6A7)
+            : const Color(0xFF28734E))
+        : colores.error;
 
     return Form(
       key: _formKey,
@@ -197,11 +202,6 @@ class _LibroFormState extends State<LibroForm> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Completa todos los campos solicitados.',
-                  style: tema.textTheme.bodySmall,
-                ),
-                const SizedBox(height: 24),
-                Text(
                   'Título del libro',
                   style: tema.textTheme.titleMedium,
                 ),
@@ -218,40 +218,80 @@ class _LibroFormState extends State<LibroForm> {
                       ? 'Escribe el título'
                       : null,
                 ),
-                const SizedBox(height: 20),
+                Text(
+                  'Autor',
+                  style: tema.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
                 TextFormField(
                   controller: _autor,
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
-                    labelText: 'Autor',
+                    hintText: 'Nombre del autor',
+                    prefixIcon: Icon(Icons.person_outline),
                   ),
                   validator: (v) => (v == null || v.trim().isEmpty)
                       ? 'Escribe el autor'
                       : null,
                 ),
                 const SizedBox(height: 20),
+                Text(
+                  'Año de publicación',
+                  style: tema.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
                 TextFormField(
                   controller: _anio,
-                  decoration: const InputDecoration(
-                    labelText: 'Año de publicación',
-                  ),
                   keyboardType: TextInputType.number,
+                  textInputAction: TextInputAction.done,
+                  decoration: const InputDecoration(
+                    hintText: 'Ej. 2026',
+                    prefixIcon: Icon(Icons.calendar_today_outlined),
+                  ),
                   validator: (v) => int.tryParse(v?.trim() ?? '') == null
                       ? 'Escribe un año válido'
                       : null,
                 ),
                 const SizedBox(height: 20),
-                SwitchListTile(
-                  title: const Text(
-                    'Disponible para préstamo',
-                  ),
-                  value: _disponible,
-                  onChanged: (v) => setState(() => _disponible = v),
+                const Divider(),
+                const SizedBox(height: 16),
+                Text(
+                  'Disponibilidad',
+                  style: tema.textTheme.titleMedium,
                 ),
-                const SizedBox(height: 20),
-                FilledButton(
-                  onPressed: _guardando ? null : _guardar,
-                  child: Text(
-                    _guardando ? 'Guardando...' : widget.textoBoton,
+                const SizedBox(height: 12),
+                Container(
+                  decoration: BoxDecoration(
+                    color: colorEstado.withOpacity(0.10),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: SwitchListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    secondary: Icon(
+                      _disponible
+                          ? Icons.check_circle_outline
+                          : Icons.access_time,
+                      color: colorEstado,
+                      size: 28,
+                    ),
+                    title: Text(
+                      _disponible ? 'Disponible' : 'No disponible',
+                      style: TextStyle(
+                        color: colorEstado,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    subtitle: Text(
+                      _disponible
+                          ? 'Disponible para préstamo'
+                          : 'No disponible para préstamo',
+                    ),
+                    value: _disponible,
+                    onChanged: (v) => setState(() => _disponible = v),
                   ),
                 ),
               ],
