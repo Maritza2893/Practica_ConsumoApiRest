@@ -14,6 +14,13 @@ class HomeScreen extends StatelessWidget {
     final c = context.watch<LibroController>();
     final tema = Theme.of(context);
     final colores = tema.colorScheme;
+    final total = c.items.length;
+
+final disponibles = c.items
+    .where((libro) => libro.disponible)
+    .length;
+
+final noDisponibles = total - disponibles;
 
     return Scaffold(
       appBar: AppBar(
