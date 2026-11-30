@@ -209,6 +209,7 @@ class _LibroFormState extends State<LibroForm> {
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: _titulo,
+                  enabled: !_guardando,
                   textCapitalization: TextCapitalization.sentences,
                   textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
@@ -226,6 +227,7 @@ class _LibroFormState extends State<LibroForm> {
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: _autor,
+                  enabled: !_guardando,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
@@ -244,6 +246,7 @@ class _LibroFormState extends State<LibroForm> {
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: _anio,
+                  enabled: !_guardando,
                   keyboardType: TextInputType.number,
                   textInputAction: TextInputAction.done,
                   decoration: const InputDecoration(
@@ -292,7 +295,9 @@ class _LibroFormState extends State<LibroForm> {
                           : 'No disponible para préstamo',
                     ),
                     value: _disponible,
-                    onChanged: (v) => setState(() => _disponible = v),
+                    onChanged: _guardando
+                        ? null
+                        : (v) => setState(() => _disponible = v),
                   ),
                 ),
 
